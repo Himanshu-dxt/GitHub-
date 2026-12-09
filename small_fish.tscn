@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://0n6outt7snyp"]
+
+[ext_resource type="Script" uid="uid://cc2hfxisaggx2" path="res://small_fish.gd" id="1_ompqd"]
+[ext_resource type="Texture2D" uid="uid://dpl80257bwg4j" path="res://assets/salmon.png" id="2_hsnte"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b27kk"]
+
+[node name="SmallFish" type="Area2D" unique_id=1728475086]
+script = ExtResource("1_ompqd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=97525895]
+shape = SubResource("CircleShape2D_b27kk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1710682436]
+texture_filter = 1
+scale = Vector2(1.4375, 1.1875)
+texture = ExtResource("2_hsnte")
