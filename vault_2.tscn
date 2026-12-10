@@ -196,10 +196,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mbsfx"]
-size = Vector2(20, 14)
+size = Vector2(20, 21)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rgitp"]
-size = Vector2(51, 35)
+size = Vector2(38, 37.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gn4rg"]
 
@@ -234,20 +234,20 @@ position = Vector2(328, 120)
 shape = SubResource("RectangleShape2D_b27kk")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1125683217]
-position = Vector2(5, 8)
+position = Vector2(35, 203)
 script = ExtResource("2_2lxv4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=376313283]
-position = Vector2(33, 202)
+position = Vector2(6, 2)
 sprite_frames = SubResource("SpriteFrames_b27kk")
 animation = &"run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=967280604]
-position = Vector2(30, 198)
+position = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_mbsfx")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1426258593]
-position = Vector2(31, 201)
+position = Vector2(1, 1)
 
 [node name="GreatDane" type="CharacterBody2D" parent="." unique_id=858985012]
 position = Vector2(173, 204)
@@ -260,20 +260,8 @@ texture = ExtResource("3_nwuyc")
 flip_h = true
 hframes = 12
 
-[node name="Sprite2D2" type="Sprite2D" parent="GreatDane" unique_id=708934398]
-texture_filter = 1
-position = Vector2(52, -1)
-rotation = 0.018713662
-texture = ExtResource("3_nwuyc")
-flip_h = true
-hframes = 12
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GreatDane" unique_id=599197261]
-position = Vector2(50, -4)
-shape = SubResource("RectangleShape2D_rgitp")
-
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="GreatDane" unique_id=1414449305]
-position = Vector2(-3, -4)
+position = Vector2(0, -2.75)
 shape = SubResource("RectangleShape2D_rgitp")
 
 [node name="LootChest" type="Area2D" parent="." unique_id=654253108]
@@ -281,6 +269,7 @@ script = ExtResource("5_0y1ns")
 next_scene_path = "uid://3p1mgxwygj0r"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LootChest" unique_id=1136146635]
+position = Vector2(-39, 1)
 shape = SubResource("RectangleShape2D_gn4rg")
 
 [node name="Area2D" type="Area2D" parent="LootChest" unique_id=1670647005]

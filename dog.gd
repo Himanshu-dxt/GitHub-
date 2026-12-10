@@ -1,7 +1,7 @@
 extends  CharacterBody2D
 @export var speed:float=48.0
 @export var detect_range:float=240.0
-@export var attack_range:float=42.0
+@export var attack_range:float=65.0
 @export var stop_distance:float=28.0
 @export var max_hp:int=3
 @export var bite_cooldown:float=1.2
