@@ -246,9 +246,6 @@ animation = &"run"
 position = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_mbsfx")
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1426258593]
-position = Vector2(1, 1)
-
 [node name="GreatDane" type="CharacterBody2D" parent="." unique_id=858985012]
 position = Vector2(173, 204)
 script = ExtResource("3_2lxv4")
@@ -266,7 +263,6 @@ shape = SubResource("RectangleShape2D_rgitp")
 
 [node name="LootChest" type="Area2D" parent="." unique_id=654253108]
 script = ExtResource("5_0y1ns")
-next_scene_path = "uid://3p1mgxwygj0r"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LootChest" unique_id=1136146635]
 position = Vector2(-39, 1)
