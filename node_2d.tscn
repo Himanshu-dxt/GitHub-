@@ -372,7 +372,7 @@ radius = 28.0
 size = Vector2(20, 75)
 
 [node name="Node2D" type="Node2D" unique_id=604705221]
-position = Vector2(242, 278)
+position = Vector2(230, 266)
 script = ExtResource("1_q6r6c")
 metadata/_edit_group_ = true
 
@@ -488,3 +488,7 @@ script = ExtResource("10_ir8iy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightDoor" unique_id=30700172]
 position = Vector2(41, -162.5)
 shape = SubResource("RectangleShape2D_gn4rg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2060288461]
+position = Vector2(-74, -142)
+zoom = Vector2(2.6, 2.6)

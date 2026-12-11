@@ -273,3 +273,7 @@ shape = SubResource("RectangleShape2D_gn4rg")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LootChest/Area2D" unique_id=1308280871]
 position = Vector2(311, 216)
 shape = SubResource("RectangleShape2D_us0tq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=987908564]
+position = Vector2(180, 132)
+zoom = Vector2(2.7, 2.7)

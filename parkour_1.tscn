@@ -234,7 +234,8 @@ position = Vector2(30, 199)
 shape = SubResource("RectangleShape2D_b27kk")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=417388040]
-position = Vector2(31, 201)
+position = Vector2(171, 170)
+zoom = Vector2(3, 3)
 
 [node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=1828041482]
 layer = -1
