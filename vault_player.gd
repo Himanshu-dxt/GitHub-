@@ -1,21 +1,33 @@
 extends CharacterBody2D
-@export var speed:float=95.0
-@export var max_hp:int=5
-@export var attack_range:float=150.0
-@export var attack_cooldown:float=0.35
-@onready var health_bar: ProgressBar = get_node_or_null("../CanvasLayer/HealthBar")
+
+@export var speed: float = 95.0
+@export var max_hp: int = 5
+@export var attack_range: float = 300.0
+@export var attack_cooldown: float = 0.35
+
 @onready var sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
-var hp:int=5
-var can_attack:bool=true
-func _ready()->void:
+
+var health_bar: ProgressBar = null
+var hp: int = 5
+var can_attack: bool = true
+
+func _ready() -> void:
 	add_to_group("player")
-	hp =max_hp
+	collision_layer = 1
+	collision_mask = 1
+	hp = max_hp
+
+	health_bar = get_node_or_null("../CanvasLayer/HealthBar") as ProgressBar
+	if health_bar == null and get_tree().current_scene:
+		health_bar = get_tree().current_scene.find_child("HealthBar", true, false) as ProgressBar
+
 	if health_bar:
-		health_bar.max_value=max_hp
-		health_bar.value=hp
-func _physics_process(_delta:float)->void:
-	var dir=Input.get_vector("left","right","up","down")
-	velocity=dir*speed
+		health_bar.max_value = max_hp
+		health_bar.value = hp
+
+func _physics_process(_delta: float) -> void:
+	var dir = Input.get_vector("left", "right", "up", "down")
+	velocity = dir * speed
 	move_and_slide()
 	if sprite:
 		if dir.x != 0:
@@ -24,6 +36,7 @@ func _physics_process(_delta:float)->void:
 			sprite.play("run")
 		else:
 			sprite.stop()
+
 func _input(event: InputEvent) -> void:
 	if not can_attack:
 		return
@@ -33,30 +46,28 @@ func _input(event: InputEvent) -> void:
 	)
 	if pressed_attack:
 		attack_dog()
+
 func attack_dog() -> void:
 	can_attack = false
 	modulate = Color(1.6, 1.6, 0.4)
 
 	var closest_dog: Node2D = null
 	var closest_dist: float = attack_range
+	var candidates: Array = []
 
-	for dog in get_tree().get_nodes_in_group("boss"):
-		if is_instance_valid(dog) and dog != self:
-			var d = global_position.distance_to(dog.global_position)
+	for node in get_tree().current_scene.find_children("*", "", true, false):
+		if node is Node2D and is_instance_valid(node) and node != self and node.has_method("take_damage"):
+			candidates.append(node.name)
+			var d = global_position.distance_to(node.global_position)
 			if d <= closest_dist:
 				closest_dist = d
-				closest_dog = dog
+				closest_dog = node
 
-	if closest_dog == null:
-		for node in get_tree().current_scene.get_children():
-			if node is CharacterBody2D and node != self and node.has_method("take_damage"):
-				var d = global_position.distance_to(node.global_position)
-				if d <= closest_dist:
-					closest_dist = d
-					closest_dog = node
-
-	if closest_dog and closest_dog.has_method("take_damage"):
+	if closest_dog:
+		print("Cat hit ", closest_dog.name, " at distance ", round(closest_dist))
 		closest_dog.take_damage(1)
+	else:
+		print("Cat missed! Enemies with take_damage in scene: ", candidates)
 
 	await get_tree().create_timer(0.12).timeout
 	modulate = Color(1, 1, 1)

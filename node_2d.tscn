@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dt3nc4our1mgp" path="res://node_2d.gd" id="1_q6r6c"]
 [ext_resource type="Texture2D" uid="uid://dlnmr4cd8w56v" path="res://assets/tileset_16.png" id="1_wtcfe"]
-[ext_resource type="Script" uid="uid://80kl10p8d3vr" path="res://player.gd" id="2_epypp"]
 [ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://we2ds0qrl4pu" path="res://vault_player.gd" id="3_4d7sh"]
+[ext_resource type="Script" uid="uid://cu2fq0dcuc0y7" path="res://great_dane.gd" id="3_ir8iy"]
 [ext_resource type="Script" uid="uid://dgc40785j214l" path="res://loot_chest.gd" id="4_0hol4"]
-[ext_resource type="Script" uid="uid://cccnqq2o8xm1n" path="res://collision_shape_2d.gd" id="5_d21ai"]
-[ext_resource type="Script" uid="uid://d24yurhgbwxyl" path="res://dog.gd" id="6_kdubu"]
 [ext_resource type="Texture2D" uid="uid://d0j1rt17lf1d3" path="res://assets/Cat-1-Run.png" id="6_rj586"]
 [ext_resource type="Texture2D" uid="uid://cf8jldxxakgtp" path="res://assets/Great-Dane-idle.png" id="9_4d7sh"]
 [ext_resource type="Script" uid="uid://d0giq6x58d2ls" path="res://right_door.gd" id="10_ir8iy"]
@@ -387,7 +386,10 @@ tile_set = SubResource("TileSet_rgitp")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1610434174]
 position = Vector2(-77, -156)
-script = ExtResource("2_epypp")
+script = ExtResource("3_4d7sh")
+speed = 80.0
+attack_range = 90.0
+attack_cooldown = 0.4
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1741768067]
 scale = Vector2(0.12, 0.12)
@@ -395,7 +397,6 @@ texture = ExtResource("3_0hol4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=2008814837]
 shape = SubResource("RectangleShape2D_b27kk")
-script = ExtResource("5_d21ai")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=2035251470]
 sprite_frames = SubResource("SpriteFrames_b27kk")
@@ -408,6 +409,7 @@ tile_set = SubResource("TileSet_b27kk")
 [node name="LootChest" type="Area2D" parent="." unique_id=691320266]
 position = Vector2(-1, 0)
 script = ExtResource("4_0hol4")
+next_scene_path = "uid://3p1mgxwygj0r"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LootChest" unique_id=465152219]
 position = Vector2(41, -71)
@@ -460,7 +462,8 @@ value = 3.0
 [node name="Dog" type="CharacterBody2D" parent="." unique_id=1200613668]
 z_index = 10
 position = Vector2(39, -86)
-script = ExtResource("6_kdubu")
+script = ExtResource("3_ir8iy")
+end_game_on_clear = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Dog" unique_id=1565523678]
 sprite_frames = SubResource("SpriteFrames_r64hi")
